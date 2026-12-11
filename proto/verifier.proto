@@ -1,0 +1,22 @@
+syntax = "proto3";
+
+package verifier.v1;
+
+option go_package = "github.com/mrroboto9/platform-verifier/pb;pb";
+
+// Verifier judges untrusted proposals and returns structured verdicts.
+service Verifier {
+  // Judge evaluates a single proposed value and returns a verdict.
+  rpc Judge(JudgeRequest) returns (JudgeResponse);
+}
+
+message JudgeRequest {
+  string input = 1;
+}
+
+message JudgeResponse {
+  string input = 1;
+  bool valid = 2;
+  int64 value = 3;  // set only when parseable
+  string reason = 4;
+}

@@ -4,10 +4,10 @@ import "testing"
 
 func TestJudge(t *testing.T) {
 	tests := []struct {
-		name       string
-		input      string
-		wantValid  bool
-		wantValue  int64
+		name      string
+		input     string
+		wantValid bool
+		wantValue int64
 	}{
 		{name: "plain positive", input: "42", wantValid: true, wantValue: 42},
 		{name: "zero accepted", input: "0", wantValid: true, wantValue: 0},

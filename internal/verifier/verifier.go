@@ -1,11 +1,9 @@
-package main
+// Package verifier implements the deterministic judge at the heart of
+// the platform: proposals come in, structured verdicts come out.
+// Failures are return values, never panics.
+package verifier
 
-import (
-	"encoding/json"
-	"fmt"
-	"os"
-	"strconv"
-)
+import "strconv"
 
 // Verdict is the structured result of judging a proposal.
 type Verdict struct {
@@ -15,7 +13,10 @@ type Verdict struct {
 	Reason string `json:"reason"`
 }
 
-func judge(input string) Verdict {
+// Judge evaluates a single proposed value and returns a verdict.
+// It never fails: unparseable or unacceptable input is reported
+// in the verdict, not as an error.
+func Judge(input string) Verdict {
 	n, err := strconv.ParseInt(input, 10, 64)
 	if err != nil {
 		return Verdict{Input: input, Valid: false, Reason: "not a valid integer"}
@@ -24,17 +25,4 @@ func judge(input string) Verdict {
 		return Verdict{Input: input, Valid: false, Value: n, Reason: "negative values rejected"}
 	}
 	return Verdict{Input: input, Valid: true, Value: n, Reason: "within acceptable bounds"}
-}
-
-func main() {
-	if len(os.Args) < 2 {
-		fmt.Fprintln(os.Stderr, "usage: verifier <proposed-value>")
-		os.Exit(2)
-	}
-	v := judge(os.Args[1])
-	out, _ := json.Marshal(v)
-	fmt.Println(string(out))
-	if !v.Valid {
-		os.Exit(1)
-	}
 }

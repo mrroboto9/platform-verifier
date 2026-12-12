@@ -1,4 +1,4 @@
-package main
+package verifier
 
 import "testing"
 
@@ -21,12 +21,12 @@ func TestJudge(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			got := judge(tt.input)
+			got := Judge(tt.input)
 			if got.Valid != tt.wantValid {
-				t.Errorf("judge(%q).Valid = %v, want %v", tt.input, got.Valid, tt.wantValid)
+				t.Errorf("Judge(%q).Valid = %v, want %v", tt.input, got.Valid, tt.wantValid)
 			}
 			if tt.wantValid && got.Value != tt.wantValue {
-				t.Errorf("judge(%q).Value = %d, want %d", tt.input, got.Value, tt.wantValue)
+				t.Errorf("Judge(%q).Value = %d, want %d", tt.input, got.Value, tt.wantValue)
 			}
 		})
 	}

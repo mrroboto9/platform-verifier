@@ -8,6 +8,7 @@ import (
 	"net"
 
 	"google.golang.org/grpc"
+	"google.golang.org/grpc/reflection"
 
 	v "github.com/mrroboto9/platform-verifier/internal/verifier"
 	pb "github.com/mrroboto9/platform-verifier/pb"
@@ -38,6 +39,7 @@ func main() {
 	}
 	srv := grpc.NewServer()
 	pb.RegisterVerifierServer(srv, &verifierServer{})
+	reflection.Register(srv)
 	log.Println("verifier gRPC service listening on :50051")
 	log.Fatal(srv.Serve(lis))
 }
